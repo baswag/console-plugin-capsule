@@ -41,6 +41,10 @@ spec:
           resources:
             {{- toYaml .Values.plugin.resources | nindent 12 }}
           volumeMounts:
+            - name: var-tmp
+              mountPath: /var/lib/nginx/tmp
+            - name: tmp
+              mountPath: /tmp
             - name: {{ template "openshift-console-plugin.certificateSecret" . }}
               readOnly: true
               mountPath: /var/cert
@@ -62,6 +66,10 @@ spec:
               mountPath: /usr/share/nginx/html/addons/{{ .name }}
             {{- end }}
       volumes:
+        - name: var-tmp
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
         - name: {{ template "openshift-console-plugin.certificateSecret" . }}
           secret:
             secretName: {{ template "openshift-console-plugin.certificateSecret" . }}
