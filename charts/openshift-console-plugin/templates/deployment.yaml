@@ -20,6 +20,9 @@ spec:
         # so roll the pods when the config changes.
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
+      {{- if .Values.plugin.serviceAccount.create }}
+      serviceAccountName: {{ include "openshift-console-plugin.serviceAccountName . }}
+      {{- end }}
       {{- with .Values.plugin.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
