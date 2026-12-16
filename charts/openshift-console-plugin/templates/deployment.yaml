@@ -22,7 +22,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       {{- if .Values.plugin.serviceAccount.create }}
-      serviceAccountName: {{ include "openshift-console-plugin.serviceAccountName . }}
+      serviceAccountName: {{ include "openshift-console-plugin.serviceAccountName" . }}
       {{- end }}
       {{- with .Values.plugin.imagePullSecrets }}
       imagePullSecrets:
